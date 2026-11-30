@@ -124,3 +124,7 @@ Further work could include:
 - Comparisons under different noise levels and numbers of prototypes.
 - Evaluation on independent observations.
 - Extension to more realistic molecular structures and experimental measurements.
+
+## Acknowledgement
+
+This project was conducted as part of my undergraduate research in Professor Erik Thiede's research group
