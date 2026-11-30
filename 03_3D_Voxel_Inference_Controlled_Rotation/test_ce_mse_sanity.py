@@ -39,8 +39,8 @@ def main():
 
     print("CE =", ce.item())
     print("MSE =", mse.item())
-    print("2*sigma^2*CE =", (2 * sigma**2 * ce).item())
-    print("difference =", abs((2 * sigma**2 * ce - mse).item()))
+    print("2*sigma^2*CE =", (2 * sigma**2 * ce/(D*D)).item())
+    print("difference =", abs((2 * sigma**2 * ce/(D*D) - mse).item()))
 
     # gradients wrt Theta
     g_ce = torch.autograd.grad(ce, Theta, retain_graph=True)[0]
@@ -60,7 +60,7 @@ def main():
     print("grad mean abs diff =", mean_abs_diff)
     print("grad cosine similarity =", cos.item())
 
-    assert torch.allclose(2 * sigma**2 * ce, mse, atol=1e-5, rtol=1e-5)
+    assert torch.allclose(2 * sigma**2 * ce/(D*D), mse, atol=1e-5, rtol=1e-5)
     assert torch.allclose(lhs, rhs, atol=1e-5, rtol=1e-5)
 
     print("Sanity check passed.")
