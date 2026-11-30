@@ -26,7 +26,7 @@ def parse_args():
         "--true_probs",
         type=float,
         nargs="+",
-        default=[1.0],
+        default=[0.7, 0.3],
         help="Mixture probabilities for the true templates.",
     )
 
