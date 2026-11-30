@@ -22,7 +22,7 @@ def parse_args():
 
     # dataset
     p.add_argument("--num_samples", type=int, default=200)
-    p.add_argument("--true_probs", type=float, nargs="+", default=[1.0])
+    p.add_argument("--true_probs", type=float, nargs="+", default=[0.7, 0.3])
     p.add_argument("--D", type=int, default=64)
     p.add_argument(
         "--target_snr",
