@@ -46,7 +46,7 @@ def main():
     g_ce = torch.autograd.grad(ce, Theta, retain_graph=True)[0]
     g_mse = torch.autograd.grad(mse, Theta)[0]
 
-    lhs = 2 * sigma**2 * g_ce
+    lhs = 2 * sigma**2 * g_ce/(D*D)
     rhs = g_mse
 
     max_abs_diff = (lhs - rhs).abs().max().item()
